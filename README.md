@@ -7,7 +7,7 @@
 ---
 ## 1. 硬约束与由此推出的路线
 
-约束：不能改 `E:\dsh\resources\app.asar`（客户端），只能改这个插件（profile 里的 `com-local-dsh-remote-client@0.3.0`）。
+约束：不能改 `E:\dsh\resources\app.asar`（客户端），只能改这个插件（profile 里的 `@yiqirq/dsh-remote-client`）。
 
 把 asar 逆向之后，壳的行为是确定的：
 
