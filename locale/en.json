@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Remote Connection",
+    "description": "Lists the hosts in ~/.ssh/config, lets you pick one, then connects over SSH, checks or installs DSH, launches the remote web server, extracts the URL from its log, and renders it in a pane."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH 远程连接",
+    "description": "读取 ~/.ssh/config 中的主机，在下拉框中选一台，插件自行 SSH 连接、检查/安装 DSH、启动远端 web、从日志提取 URL 并在面板中渲染。"
+  }
+}

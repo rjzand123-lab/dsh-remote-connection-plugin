@@ -1,0 +1,42 @@
+{
+  "name": "dsh-remote-client",
+  "description": "DSH 远程连接: lists the hosts in ~/.ssh/config, connects over SSH on request, checks or installs DSH, launches the remote web server, and either renders it in a pane or takes over the whole desktop shell through the same tunnel. No built-in host and no agent tool involved.",
+  "license": "AGPL-3.0-only",
+  "version": "0.3.5",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./locale/*.json": "./locale/*.json"
+  },
+  "scripts": {
+    "test": "node --env-file=.env.test --test \"test/*.test.js\""
+  },
+  "files": [
+    "lib",
+    "locale/*.json",
+    "cordis.patch.yml",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "engines": {
+      "dsh": ">=0.2.2-rc.3"
+    },
+    "client": {
+      "inject": [
+        "tools",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ],
+      "platform": "web"
+    }
+  }
+}
