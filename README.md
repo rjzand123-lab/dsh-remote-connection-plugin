@@ -386,3 +386,18 @@ cookie 修好之后，MCP 连接器的面板还是白的。日志里留着决定
 ### 附带修的一个坑
 
 `node --test` 的子进程里 `execArgv` 不一定带 `--test`，于是测试写进了**真实**日志（我这次就是被自己测试写进去的 stage 行误导了一会儿）。现在 `npm test` 会带 `--env-file=.env.test`，显式设 `DSH_REMOTE_CLIENT_TEST=1`；实测跑完测试真实日志增长 **0 字节**。
+
+---
+## 15. 安装
+
+推荐从 npm 安装（包名 `@yiqirq/dsh-remote-client`）。原来的 `dsh-remote-client` 这个名字已被别人占用，所以改用作用域包名。
+
+- **npm（推荐）**：插件页 → 添加插件 → 填 `@yiqirq/dsh-remote-client`；或命令行 `dsh plugin --profile <profile> add @yiqirq/dsh-remote-client`。装的记录是 `@yiqirq/dsh-remote-client: 0.3.5`，市场能检测更新。
+- **Git**：`dsh plugin --profile <profile> add git+https://github.com/yiqi3/dsh-remote-connection-plugin.git`。能装，但市场检测不到更新（SSH 形式的 Git spec 会提示「无法检测更新」），gitee 仓库匿名 https 会 401。
+- **本地目录**：`link:C:/Users/yiqi/Documents/deepseek-harness/default-workspace/dsh-remote-client`。适合开发，插件页会显示「本地开发」标签和本地路径。
+- **压缩包**：`npm pack` 得到 `.tgz`，用 `add ./<包名>.tgz`。离线安装可行，但更新要重新打包。
+
+装好后重启或刷新 profile：打开设置里的远程连接面板，能看到 SSH 主机列表即生效。装有本地 `link:` 版的话先卸载它，否则插件页还是显示「本地开发」。
+
+> 注意：`cordis.patch.yml` 里 insert 的 `name` 与 `lib/client.js` 里的模块 id 都已同步为 `@yiqirq/dsh-remote-client`，与包名一致。
+

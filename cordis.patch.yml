@@ -1,6 +1,6 @@
 - insert:
     - id: remote-client
-      name: 'dsh-remote-client'
+      name: '@yiqirq/dsh-remote-client'
       # Takeover is chosen from the pane and stored in $DSH_HOME/remote-client.json,
       # so nothing has to be edited here. Setting `host` below only forces a
       # takeover for this launch, which is useful for a first experiment.
